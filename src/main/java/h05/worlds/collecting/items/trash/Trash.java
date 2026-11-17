@@ -1,9 +1,7 @@
 package h05.worlds.collecting.items.trash;
 
 import h05.core.Item;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
-@DoNotTouch
 public abstract class Trash extends Item{
 
     /**
