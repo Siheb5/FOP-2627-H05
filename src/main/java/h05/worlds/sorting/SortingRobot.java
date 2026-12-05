@@ -2,6 +2,7 @@ package h05.worlds.sorting;
 
 import h05.core.BaseRobot;
 import h05.core.Item;
+import h05.worlds.collecting.items.trash.Trash;
 import h05.worlds.sorting.container.TrashStorage;
 import fopbot.Direction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
@@ -30,10 +31,13 @@ public class SortingRobot extends BaseRobot {
      */
     @StudentImplementationRequired
     private boolean isCorrectContainer(Item item, TrashStorage container) {
-        // TODO: H5.4.2
-        return org.tudalgo.algoutils.student.Student.crash("H5.4.2 - Remove if implemented");
+        if(item instanceof Trash && container.accepts((Trash) item){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
-
 
     /**
      * Removes the specified item from the backpack, shifting subsequent elements
