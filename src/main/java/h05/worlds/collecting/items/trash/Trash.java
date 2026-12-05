@@ -1,8 +1,9 @@
 package h05.worlds.collecting.items.trash;
 
 import h05.core.Item;
+import h05.worlds.collecting.items.trash.types.Recyclable;
 
-public abstract class Trash extends Item{
+public abstract class Trash extends Item implements Collectible {
 
     /**
      * Constructs a new {@code FieldEntity} if type Trash at the specified (x, y) coordinates.
