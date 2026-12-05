@@ -1,6 +1,8 @@
 package h05.worlds.sorting.container;
 
 import h05.worlds.collecting.items.trash.Trash;
+import h05.worlds.collecting.items.trash.types.Recyclable;
+import h05.worlds.collecting.items.trash.types.RecyclingType;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 /**
@@ -21,8 +23,12 @@ public class GreenContainer extends TrashStorage {
 
     @Override
     public boolean accepts(Trash trash) {
-        // TODO: H5.4.1
-        return org.tudalgo.algoutils.student.Student.crash("H5.4.1 - Remove if implemented");
+        if  ( trash instanceof Recyclable &&  ((Recyclable)trash).getRecyclingType()== RecyclingType.PAPER){
+            return true;
+        }
+        else{
+            return  false;
+        }
     }
 
     /**
