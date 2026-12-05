@@ -6,6 +6,9 @@ import h05.core.Backpack;
 import h05.core.BaseRobot;
 import h05.core.GrippingArm;
 import h05.core.Item;
+import h05.worlds.collecting.items.trash.Trash;
+import h05.worlds.collecting.items.trash.types.Dangerous;
+import h05.worlds.collecting.items.trash.types.Toxic;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
@@ -50,6 +53,32 @@ public class CollectingRobot extends BaseRobot implements Backpack {
     @Override
     public boolean removeItem(Item item){
         return false;
+    }
+
+
+    @Override
+    public boolean addItems(Item... items) {
+        if (!hasWeightCapacityFor(items)) {
+            return false;
+        }
+        int oldLength = backpack.length;
+        backpack = extendBackpack(backpack, items.length);
+        for (int i = 0; i < items.length; i++) {
+            backpack[oldLength + i] = items[i];
+        }
+        return true;
+    }
+
+    private boolean isItemSafeToPick(Item item){
+        if(  !( item instanceof Trash)){
+            return false;
+        }
+        else if(item instanceof Dangerous){
+            return  ((Dangerous) item).getWarningLevel()<=1;
+        }
+        else{
+            return true;
+        }
     }
 
 
