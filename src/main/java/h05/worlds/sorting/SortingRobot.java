@@ -1,5 +1,6 @@
 package h05.worlds.sorting;
 
+import h05.core.Backpack;
 import h05.core.BaseRobot;
 import h05.core.Item;
 import h05.worlds.collecting.items.trash.Trash;
@@ -12,7 +13,7 @@ import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
  * A robot that carries a backpack of pre-collected trash items and sorts them
  * into the correct recycling containers placed in the world.
  */
-public class SortingRobot extends BaseRobot {
+public class SortingRobot extends BaseRobot implements Backpack {
 
     // Storage space inside the backpack. Belongs to a specific robot
     private Item[] backpack;
@@ -37,6 +38,15 @@ public class SortingRobot extends BaseRobot {
         else{
             return false;
         }
+    }
+
+    @Override
+    public boolean addItem(Item...items){
+            if (!hasWeightCapacityFor(items)) {
+                return false;
+            }
+            backpack = items;
+            return true;
     }
 
     /**
