@@ -43,9 +43,8 @@ public class SortingRegisseur extends BaseRegisseur {
     @Override
     protected void spawnRobots() {
         robot = new SortingRobot(0, 0, Direction.RIGHT); // Do not touch
-
-        // TODO: H5.4.4
-        org.tudalgo.algoutils.student.Student.crash("H5.4.4 - Remove if implemented");
+        robot.addItems(new Apple(0, 0), new Banana(0, 0), new Newspaper(0, 0));
+        System.out.println("Robots spawned!");
     }
 
     @DoNotTouch
