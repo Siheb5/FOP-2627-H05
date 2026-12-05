@@ -12,7 +12,7 @@ import h05.worlds.collecting.items.trash.types.Toxic;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-public class CollectingRobot extends BaseRobot implements Backpack {
+public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm {
 
     /**
      * Constructs a new CollectingRobt at the specified position facing the given direction.
@@ -81,10 +81,12 @@ public class CollectingRobot extends BaseRobot implements Backpack {
         }
     }
 
-
     public void collect() {
-        // TODO: H5.3.4
-        org.tudalgo.algoutils.student.Student.crash("H5.3.4 - Remove if implemented");
+        Item itemToPick = scanItemOnCurrentField();
+        if (isItemSafeToPick(itemToPick)) {
+            addItems(itemToPick);
+            removeItemFromWorld(itemToPick);
+        }
     }
 
     /**
