@@ -2,12 +2,14 @@ package h05.worlds.collecting;
 
 import fopbot.Direction;
 import fopbot.World;
+import h05.core.Backpack;
 import h05.core.BaseRobot;
+import h05.core.GrippingArm;
 import h05.core.Item;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-public class CollectingRobot extends BaseRobot {
+public class CollectingRobot extends BaseRobot implements Backpack {
 
     /**
      * Constructs a new CollectingRobt at the specified position facing the given direction.
@@ -17,6 +19,9 @@ public class CollectingRobot extends BaseRobot {
      * @param y         the initial y-coordinate of the robot
      * @param direction the initial direction the robot is facing
      */
+
+    private Item[] backpack = new Item[0];
+
     public CollectingRobot(int x, int y, Direction direction) {
         super(x, y, direction);
     }
@@ -37,6 +42,14 @@ public class CollectingRobot extends BaseRobot {
         }
 
         return tmp;
+    }
+    @Override
+    public Item[] getItems(){
+        return backpack;
+    }
+    @Override
+    public boolean removeItem(Item item){
+        return false;
     }
 
 
